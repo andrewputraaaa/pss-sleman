@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSS Sleman - 90+3 Tribute</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #050505; font-family: 'Georgia', serif; color: white; margin: 0; }
+
+    .slider-container { display: flex; width: 300vw; transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
+
+    .slide {
+      width: 100vw; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; padding: 6rem 1.5rem 7rem; box-sizing: border-box;
+      background: radial-gradient(circle, #1a1a1a 0%, #050505 100%);
+    }
+
+    .elegant-card {
+      background: rgba(0, 0, 0, 0.75); border: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(15px); max-width: 900px; width: 100%; padding: 4rem;
+      border-radius: 1rem; box-shadow: 0 25px 60px rgba(0,0,0,0.9); height: auto;
+    }
+
+    /* GAYA JUDUL BARU */
+    .hero-title {
+      text-align: center; margin-bottom: 3rem; position: relative;
+    }
+    .hero-title h1 {
+      font-size: 3.5rem; font-weight: 800; letter-spacing: 4px; color: #d4af37;
+      text-shadow: 2px 2px 15px rgba(212, 175, 55, 0.4); margin: 0;
+      text-transform: uppercase; line-height: 1.1;
+    }
+    .hero-title span {
+      display: block; font-size: 1rem; letter-spacing: 8px; color: #ffffff;
+      opacity: 0.6; margin-top: 10px; font-weight: 300; text-transform: uppercase;
+    }
+    .title-divider {
+      width: 60px; height: 3px; background: #d4af37; margin: 20px auto;
+    }
+
+    .golden-text { color: #d4af37; text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+
+    .nav-tools { position: fixed; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 1000; }
+    .btn-action { background: rgba(0,0,0,0.8); border: 1px solid #d4af37; color: #d4af37; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+    .btn-action.active { background: #d4af37; color: #000; }
+
+    .bottom-nav {
+      position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+      z-index: 1000; display: flex; gap: 20px; background: rgba(0,0,0,0.8);
+      padding: 12px 25px; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .slide-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #d4af37; cursor: pointer; }
+    .slide-dot.active { background: #d4af37; transform: scale(1.4); }
+
+    p { margin-bottom: 1.8rem; line-height: 2; font-size: 1.15rem; color: #e5e5e5; }
+    strong { color: #d4af37; }
+  </style>
+</head>
+<body>
+
+  <div class="nav-tools">
+    <button onclick="changeLang('id')" id="btn-id" class="btn-action active">ID</button>
+    <button onclick="changeLang('en')" id="btn-en" class="btn-action">EN</button>
+  </div>
+
+  <div class="slider-container" id="mainSlider">
+    
+    <section class="slide">
+      <div class="elegant-card">
+        <div class="hero-title">
+          <h1>90+3</h1>
+          <span>Flashback Juara 2018</span>
+          <div class="title-divider"></div>
+        </div>
+        <div id="h-content" class="text-justify">
+          </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="elegant-card">
+        <div class="hero-title">
+          <h1 style="font-size: 2.5rem;">The Last Line</h1>
+          <span>Sebuah Janji & Kesetiaan</span>
+          <div class="title-divider"></div>
+        </div>
+        <div id="t1-content" class="text-justify">
+          </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="elegant-card">
+        <div class="hero-title">
+          <h1 style="font-size: 2.5rem;">In Memoriam</h1>
+          <span>Menolak Lupa</span>
+          <div class="title-divider"></div>
+        </div>
+        <div id="t2-prayer" class="text-center italic mb-10 text-lg opacity-90"></div>
+        <div style="border-left: 3px solid #d4af37; padding-left: 1.5rem; margin: 2rem 0;">
+          <p class="font-bold text-xl golden-text mb-2">
+            Stanislaus Gandhang Deswara, Muhammad Iqbal, Assadullah Al Khairi, Tri Fajar Firmansyah, Aditya Eka Putranda.
+          </p>
+          <p class="text-gray-400 italic" id="t2-kanjuruhan"></p>
+        </div>
+        <div id="t2-reflection" class="text-justify"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="bottom-nav">
+    <div class="slide-dot active" onclick="goToSlide(0)" id="dot0"></div>
+    <div class="slide-dot" onclick="goToSlide(1)" id="dot1"></div>
+    <div class="slide-dot" onclick="goToSlide(2)" id="dot2"></div>
+  </div>
+
+  <script>
+    let currentLang = 'id';
+
+    const translations = {
+      id: {
+        h_content: `
+          <p>Kebodohan federasi kala 2013 masih sangat membekas bagi pecinta kulit bundar negeri ini. Dualisme yang ada dalam tubuh PSSI kala itu menjadi aib yang dipertontonoan secara telanjang kepada seluruh penggila sepakbola di Indonesia, bahkan dunia. Di Jogja bagian utara, tepatnya di bawah kaki gunung Merapi, seluruh lapisan masyarakatnya sedang tergila-gila dengan tim sepakbola yang ada di sana, <strong>Perserikatan Sepakbola Sleman</strong> namanya.</p>
+          <p>Kala 2013, PSS berkancah di Divisi Utama LPIS, nama-nama seperti Aji Saka, Anang Hadi, hingga Kristian Adelmund sedang dalam top performanya. Skor final berakhir 2-1 untuk kemenangan PSS Sleman melawan Lampung FC. Gelar juara yang diraih anak-anak asuhan Lafran Pribadi membangkitkan kembali gairah sepakbola Sleman.</p>
+          <p>“Mangan ra kolu, adus ra teles”, kalimat itu menggambarkan kondisi PSS saat juara di tahun tersebut. Walaupun mereka juara, mereka tidak naik kasta karena kompetisi yang diikuti bukan kompetisi resmi dari PSSI. <strong>Pahit!</strong></p>
+          <p>Beranjak 1 tahun setelahnya, PSS dibekukan oleh PSSI karena melakoni “sepakbola gajah” ketika melawan PSIS Semarang. Konflik tak berkesudahan membuat PSS berada di fase abu-abu selama 1 musim penuh.</p>
+          <p>1 musim tak berlaga tidak menyurutkan gairah para pendukung Laskar Sembada. Pada akhir turnamen Piala Kemerdekaan 2015, pil pahit kembali ditelan. PSS tidak bisa melanjutkan kiprahnya karena finish di peringkat 5.</p>
+          <p>Setelah berbagai kegagalan, PSS berupaya bangkit dengan mendatangkan pemain kenyang pengalaman seperti <strong>Gonzales, Amarzukih, dan Rangga Muslim</strong>. Dan benar saja, PSS berhasil naik kasta setelah penantian bertahun-tahun. Laga paling memorable adalah Semi Final melawan Kalteng Putra diiringi koreografi seisi stadion penuh.</p>
+          <p>Puncaknya ketika melawan Semen Padang di Final 3 Desember 2018. Skor 2-0 dicetak oleh “El Loco” dan Rival Lastori. Tersimpan dengan rapi di benak ingatan, laga tersebut diakhiri saat tambahan waktu penuh <strong>90+3</strong>.</p>
+          <p class="text-center golden-text font-bold text-xl mt-8">Semoga musim ini kita mengulang kembali kejayaan itu ya, Man.</p>
+        `,
+        t1_content: `
+          <p class="italic">Sepakbola. Iya, sepakbola namanya. Olahraga yang kian hari kian banyak orang yang jatuh cinta dengannya. Omong-omong tentang sepakbola, ada suatu komponen penting yang selalu menjadi denyut nadi bagi sebuah tim. Entah berada di belakang gawang atau di sisi lapangan, pasti selalu ada segelintir pecinta tim yang tak pernah lelah bersorak lantang.</p>
+          <p>Sebut saja “mereka” ini adalah kami. Kami yang selalu hadir menemani perjuangan kalian di lapangan. Ketika otot kaki-kaki kalian terasa melelahkan, kalian masih mendapatkan bayaran. Tapi tidak dengan kami, kehadiran kami di tribun bukan berkeinginan mendapatkan bayaran, yang kami inginkan hanyalah kemenangan demi nama PSS Sleman.</p>
+          <p>Bagi kami, PSS Sleman adalah makna dari sebuah kehidupan. Kehidupan yang akan terasa semakin indah jika dibersamai dengan cinta. Percayalah, Man, kami selalu menjadikan tim ini sebagai arah untuk pulang. Melihatmu menang adalah sebuah kebahagiaan yang kami nantikan.</p>
+          <p class="text-center golden-text font-bold text-2xl my-6 italic">"Wahai Super Elja, kamilah sayap-sayapmu!"</p>
+          <p class="text-center text-xl font-bold border-t border-yellow-900 pt-6">Bagimu Sleman jiwa raga kami</p>
+        `,
+        t2_prayer: "Ya Allah, ampuni-lah, rahmati-lah, bebaskan-lah, dan lepaskan-lah mereka. Muliakan-lah tempat tinggalnya, luaskan-lah jalan masuknya, cucilah mereka dengan air yang jernih lagi sejuk, dan bersihkan-lah mereka dari segala kesalahan bagaikan baju putih yang bersih dari kotoran. Al Fatihah.",
+        t2_kanjuruhan: "Serta Almarhum 135+ Tragedi Kanjuruhan.",
+        t2_reflection: `
+          <p>Semoga aku, kamu, kita mengingat para pendahulu bukan sekadar lewat angka. Kita mengingat mereka sebagai sikap—perlawanan terhadap lupa.</p>
+          <p>Nama-nama itu tidak berhenti di nisan: <strong>Stanislaus Gandhang Deswara, Muhammad Iqbal, Assadullah Al Khairi, Tri Fajar Firmansyah, Aditya Eka Putranda.</strong> Setiap semangat mereka adalah bagian dari kehidupan kita yang masih berdiri di sini.</p>
+          <p>Stadion dibuka kembali, Liga berputar lagi. Namun setiap langkah ke stadion adalah ziarah kecil—mengulang janji bahwa yang berpulang tidak pernah benar-benar pergi. Ingatan menjelma nyala di R.I.N.D.U - 2Belas yang berputar sepanjang jalan pulang.</p>
+          <p class="mt-8 text-center golden-text font-bold text-2xl">PSS Sleman kembali ke Liga 1. Kemenangan untuk mereka yang namanya kita sebut dan untuk kita yang memilih tetap ingat.</p>
+        `
+      },
+      en: {
+        h_content: `<p>The 90+3 glory of 2018 was the culmination of years of struggle, from the dark dualism of 2013 to the promotion victory that brought PSS Sleman back to the top tier of Indonesian football.</p>`,
+        t1_content: `<p>Football is the heartbeat of this team. We are the ones who always accompany your struggle, asking for nothing but victory for PSS Sleman...</p>`,
+        t2_prayer: "O Allah, have mercy on them and grant them peace. Al Fatihah.",
+        t2_kanjuruhan: "And the 135+ martyrs of Kanjuruhan.",
+        t2_reflection: `<p>We remember them not as numbers, but as a spirit of resistance against forgetting.</p>`
+      }
+    };
+
+    function updateContent() {
+      const t = translations[currentLang];
+      document.getElementById('h-content').innerHTML = t.h_content;
+      document.getElementById('t1-content').innerHTML = t.t1_content;
+      document.getElementById('t2-prayer').innerHTML = t.t2_prayer;
+      document.getElementById('t2-kanjuruhan').innerHTML = t.t2_kanjuruhan;
+      document.getElementById('t2-reflection').innerHTML = t.t2_reflection;
+    }
+
+    function changeLang(lang) {
+      currentLang = lang;
+      document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      updateContent();
+    }
+
+    function goToSlide(index) {
+      document.getElementById('mainSlider').style.transform = `translateX(-${index * 100}vw)`;
+      document.querySelectorAll('.slide-dot').forEach((dot, i) => dot.classList.toggle('active', i === index));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    updateContent();
+  </script>
+</body>
+</html>
